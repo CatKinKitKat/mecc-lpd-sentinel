@@ -4,6 +4,7 @@ Ruby CLI, modular, minimal functionality first. Iterate until it is a tool, not 
 
 ## Fase 0 - base operacional
 - [x] Repo, `.gitignore`, README, Gemfile, directory structure
+- [x] Cross-platform setup: macOS/Homebrew, Kali/Debian, CachyOS/Arch
 - [ ] `bin/sentinel` + root Thor command
 - [ ] Config, logging, SQLite connection
 - [ ] Migrations/tables: scans, logs, passwords, messages, honeypot

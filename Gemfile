@@ -1,6 +1,7 @@
 source "https://rubygems.org"
 
-ruby File.read(File.expand_path(".ruby-version", __dir__)).strip
+# Ruby >= 3.1 is enforced by scripts/platform.sh, not pinned here,
+# so the lockfile stays usable across macOS, Kali and Arch.
 
 # CLI
 gem "thor"
@@ -12,18 +13,12 @@ gem "sequel"
 gem "sqlite3"
 
 # Crypto / 2FA
-gem "openssl", group: :default
 gem "argon2"
 gem "rotp"
 
-# Network / traffic (lab only)
-gem "socket", group: :default
-gem "packetfu"
-gem "pcaprub"
-
 # Reports
 gem "prawn"
-gem "gruff"
+gem "chunky_png"
 gem "maxminddb"
 
 # Quality / types
@@ -31,3 +26,13 @@ gem "rspec"
 gem "rubocop"
 gem "sorbet"
 gem "tapioca"
+
+# Docs
+gem "yard"
+
+# Native packet capture: opt in only on a lab box with libpcap headers.
+# WITH_PCAP=1 ./scripts/bundle.sh install
+if ENV["WITH_PCAP"] == "1"
+  gem "packetfu"
+  gem "pcaprub"
+end

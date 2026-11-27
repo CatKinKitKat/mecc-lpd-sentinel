@@ -1,0 +1,12 @@
+--dir
+src
+--dir
+lib
+--dir
+bin
+--ignore
+vendor
+--ignore
+tmp
+--ignore
+data

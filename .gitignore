@@ -1,0 +1,11 @@
+.DS_Store
+.bundle/
+vendor/bundle/
+coverage/
+tmp/
+log/*
+!log/.gitkeep
+data/*
+!data/.gitkeep
+*.sqlite3
+*.db
